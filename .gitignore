@@ -1,0 +1,48 @@
+# Secrets & environment files — never version
+.env
+.env.*
+!.env.example
+
+# Dependencies
+vendor/
+node_modules/
+
+# Logs & caches
+storage/logs/*
+bootstrap/cache/*
+*.log
+
+# OS files
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# IDE
+.idea/
+.vscode/
+
+# Laravel build, test & dev artifacts (patterns from official skeleton + audit)
+/.phpunit.cache/
+.phpunit.result.cache
+/public/build/
+/public/fonts-manifest.dev.json
+/public/hot
+/public/storage
+/storage/*.key
+/storage/pail
+/auth.json
+
+# Local dev environments & tools
+Homestead.json
+Homestead.yaml
+docker-compose.override.yml
+/.herd/
+/.fleet/
+
+# IDE & AI assistants
+/.codex/
+/.cursor/
+/.nova/
+/.zed/
+.phpactor.json
+_ide_helper.php

@@ -1,0 +1,34 @@
+body:not(.admin-body) .catalog-head h1.page-title.catalog-title-harmonized {
+  position: relative;
+  max-width: none;
+  margin: 0;
+  padding-bottom: 20px;
+  text-align: center;
+  font-family: var(--upac-font-title);
+  font-size: var(--upac-section-title-size);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: 1px;
+  color: var(--upac-ink);
+}
+
+body:not(.admin-body) .catalog-head h1.page-title.catalog-title-harmonized::before,
+body:not(.admin-body) .catalog-head h1.page-title.catalog-title-harmonized::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  height: 2px;
+  background: #C81018;
+}
+
+body:not(.admin-body) .catalog-head h1.page-title.catalog-title-harmonized::before {
+  left: 50%;
+  width: 40px;
+  margin-left: -25px;
+}
+
+body:not(.admin-body) .catalog-head h1.page-title.catalog-title-harmonized::after {
+  left: 50%;
+  width: 5px;
+  margin-left: 20px;
+}

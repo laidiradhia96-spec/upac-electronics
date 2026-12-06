@@ -1,0 +1,117 @@
+body:has(.hero-band) .page-head--overlay,
+body:has(.hero-band--video) .page-head {
+  position: fixed;
+}
+
+body:has(.hero-band) .page-head .site-header {
+  transition:
+    opacity var(--site-motion-duration, 620ms) var(--site-motion-ease, cubic-bezier(0.22, 1, 0.36, 1)) var(--site-reveal-delay, 0ms),
+    translate var(--site-motion-duration, 620ms) var(--site-motion-ease, cubic-bezier(0.22, 1, 0.36, 1)) var(--site-reveal-delay, 0ms),
+    background-color 220ms ease,
+    border-color 220ms ease,
+    box-shadow 220ms ease;
+}
+
+body:has(.hero-band) .page-head .main-nav,
+body:has(.hero-band) .page-head .mobile-nav {
+  transition: background-color 220ms ease, border-color 220ms ease;
+}
+
+body:has(.hero-band) .page-head .search-form input[type="search"] {
+  transition: border-color 220ms ease, background-color 220ms ease, color 220ms ease;
+}
+
+body:has(.hero-band) .page-head.is-past-hero .site-header {
+  --home-nav-bg: #F4F6F8;
+  --home-nav-ink: #173A59;
+  --home-nav-accent: #1768A6;
+  --home-nav-line: rgba(23, 58, 89, 0.14);
+  --home-nav-muted: #5D6875;
+  background: var(--home-nav-bg);
+  border-bottom-color: var(--home-nav-line);
+  box-shadow: 0 10px 28px -20px rgba(4, 60, 115, 0.55);
+}
+
+body:has(.hero-band) .page-head.is-past-hero .main-nav,
+body:has(.hero-band) .page-head.is-past-hero .mobile-nav,
+body:has(.hero-band) .page-head.is-past-hero .search-toggle,
+body:has(.hero-band) .page-head.is-past-hero .search-drop[open] .search-form,
+body:has(.hero-band) .page-head.is-past-hero .search-form input[type="search"] {
+  background: var(--home-nav-bg);
+}
+
+body:has(.hero-band) .page-head.is-past-hero .main-nav,
+body:has(.hero-band) .page-head.is-past-hero .mobile-nav,
+body:has(.hero-band) .page-head.is-past-hero .mobile-nav[open] summary {
+  border-color: var(--home-nav-line);
+}
+
+body:has(.hero-band) .page-head.is-past-hero .mobile-nav[open] {
+  border-top-color: var(--home-nav-line);
+}
+
+body:has(.hero-band) .page-head.is-past-hero .main-nav a,
+body:has(.hero-band) .page-head.is-past-hero .mobile-nav summary,
+body:has(.hero-band) .page-head.is-past-hero .mobile-nav ul a {
+  color: var(--home-nav-ink);
+}
+
+body:has(.hero-band) .page-head.is-past-hero .main-nav a:hover,
+body:has(.hero-band) .page-head.is-past-hero .mobile-nav ul a:hover {
+  color: var(--home-nav-accent);
+  text-decoration: none;
+}
+
+body:has(.hero-band) .page-head.is-past-hero .main-nav a:hover {
+  border-bottom-color: var(--home-nav-accent);
+}
+
+body:has(.hero-band) .page-head.is-past-hero .mobile-nav ul a:hover {
+  background: rgba(23, 104, 166, 0.08);
+}
+
+body:has(.hero-band) .page-head.is-past-hero .main-nav a[aria-current="page"],
+body:has(.hero-band) .page-head.is-past-hero .mobile-nav a[aria-current="page"] {
+  color: var(--home-nav-ink);
+  font-weight: 700;
+  box-shadow: inset 0 -2px var(--upac-red);
+}
+
+body:has(.hero-band) .page-head.is-past-hero .site-header :focus-visible {
+  outline-color: var(--home-nav-accent);
+}
+
+body:has(.hero-band) .page-head.is-past-hero .search-toggle {
+  border-color: var(--home-nav-line);
+  color: var(--home-nav-ink);
+}
+
+body:has(.hero-band) .page-head.is-past-hero .search-toggle:hover,
+body:has(.hero-band) .page-head.is-past-hero .search-drop[open] .search-toggle {
+  border-color: var(--home-nav-accent);
+  color: var(--home-nav-accent);
+}
+
+body:has(.hero-band) .page-head.is-past-hero .search-form input[type="search"] {
+  border-color: var(--home-nav-line);
+  color: var(--home-nav-ink);
+}
+
+body:has(.hero-band) .page-head.is-past-hero .search-form input[type="search"]::placeholder {
+  color: var(--home-nav-muted);
+  opacity: 1;
+}
+
+body:has(.hero-band) .page-head.is-past-hero .search-form input[type="search"]:focus {
+  border-color: var(--home-nav-accent);
+  outline-color: var(--home-nav-accent);
+}
+
+body:has(.hero-band) .page-head.is-past-hero .search-form .btn-primary {
+  background: var(--home-nav-accent);
+  color: var(--upac-white);
+}
+
+body:has(.hero-band) .page-head.is-past-hero .search-form .btn-primary:hover {
+  background: var(--upac-blue-deep);
+}

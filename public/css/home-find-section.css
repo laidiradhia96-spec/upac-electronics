@@ -1,0 +1,161 @@
+.section[aria-labelledby="trouver-title"] {
+  --hfs-ink: var(--upac-ink);
+  --hfs-primary: var(--upac-blue);
+  --hfs-muted: var(--upac-muted);
+  --hfs-tint: var(--upac-blue-tint);
+  --upac-find-distance: 100px;
+  --upac-find-duration: 900ms;
+  --upac-find-delay: 120ms;
+}
+
+.find-feature {
+  align-content: center;
+  gap: clamp(1.25rem, 2vw, 1.75rem);
+  margin: -12px -8px;
+  padding: calc(clamp(0.5rem, 1.5vw, 1rem) + 12px) 28px;
+  background: var(--upac-gray);
+  border-radius: var(--upac-radius-lg);
+}
+
+.find-feature__title {
+  max-width: none;
+  margin: 0;
+  color: var(--hfs-ink);
+  font-family: var(--upac-font-title);
+  font-size: clamp(1.75rem, 1.2rem + 1.5vw, 2.5rem);
+  font-weight: 500;
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+}
+
+.find-feature__lede {
+  max-width: 46ch;
+  margin: 0;
+  color: var(--hfs-muted);
+  font-size: 0.94rem;
+  line-height: 1.65;
+}
+
+.find-feature__points {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem 1.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.find-feature__points li {
+  display: flex;
+  gap: 0.7rem;
+  align-items: flex-start;
+  color: var(--hfs-ink);
+  font-size: 0.9rem;
+  line-height: 1.4;
+}
+
+.find-feature__icon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--hfs-tint);
+  color: var(--hfs-primary);
+}
+
+@media (min-width: 640px) and (max-width: 899px), (min-width: 1024px) {
+  .find-feature__points {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .find-feature {
+    gap: clamp(1rem, 1.6vw, 1.5rem);
+  }
+
+  .find-feature__lede {
+    max-width: 42ch;
+  }
+}
+
+@media (max-width: 639px) {
+  .find-feature {
+    gap: 1.15rem;
+    margin: -18px -10px;
+    padding: 18px;
+  }
+
+  .find-feature__title {
+    font-size: clamp(1.65rem, 7vw, 2.1rem);
+  }
+
+  .find-feature__lede {
+    font-size: 0.92rem;
+    line-height: 1.6;
+  }
+
+  .find-feature__points li {
+    font-size: 0.9rem;
+  }
+}
+
+@media (min-width: 900px) {
+  .find-feature {
+    margin-block: 0;
+  }
+}
+
+.section[aria-labelledby="trouver-title"].is-find-enter-ready .find-info.find-feature,
+.section[aria-labelledby="trouver-title"].is-find-enter-ready .find-map-wrap {
+  opacity: 0;
+}
+
+.section[aria-labelledby="trouver-title"].is-find-enter-ready.is-find-entering .find-info.find-feature,
+.section[aria-labelledby="trouver-title"].is-find-enter-ready.is-find-entering .find-map-wrap {
+  opacity: 1;
+}
+
+.section[aria-labelledby="trouver-title"].is-find-enter-ready.is-find-entering .find-info.find-feature {
+  animation-name: upac-find-enter-left;
+  animation-duration: var(--upac-find-duration);
+  animation-timing-function: var(--site-motion-ease, cubic-bezier(0.22, 1, 0.36, 1));
+  animation-fill-mode: backwards;
+}
+
+.section[aria-labelledby="trouver-title"].is-find-enter-ready.is-find-entering .find-map-wrap {
+  animation-name: upac-find-enter-right;
+  animation-duration: var(--upac-find-duration);
+  animation-timing-function: var(--site-motion-ease, cubic-bezier(0.22, 1, 0.36, 1));
+  animation-delay: var(--upac-find-delay);
+  animation-fill-mode: backwards;
+}
+
+@keyframes upac-find-enter-left {
+  from { opacity: 0; transform: translateX(calc(var(--upac-find-distance) * -1)); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes upac-find-enter-right {
+  from { opacity: 0; transform: translateX(var(--upac-find-distance)); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@media (max-width: 719px) {
+  .section[aria-labelledby="trouver-title"] {
+    --upac-find-distance: 48px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .section[aria-labelledby="trouver-title"].is-find-enter-ready .find-info.find-feature,
+  .section[aria-labelledby="trouver-title"].is-find-enter-ready .find-map-wrap,
+  .section[aria-labelledby="trouver-title"].is-find-enter-ready.is-find-entering .find-info.find-feature,
+  .section[aria-labelledby="trouver-title"].is-find-enter-ready.is-find-entering .find-map-wrap {
+    opacity: 1;
+    animation: none;
+    transform: none;
+  }
+}
